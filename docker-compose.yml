@@ -1,0 +1,18 @@
+services:
+  shrimp-party:
+    build: .
+    container_name: shrimp-party
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    networks:
+      - taopundit_proxy
+
+networks:
+  taopundit_proxy:
+    external: true
+    name: taopundit_proxy
