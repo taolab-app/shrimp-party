@@ -150,7 +150,13 @@
         let currentMaxY = 600;
         const minDistSq = MIN_DISTANCE * MIN_DISTANCE;
 
-        for (const shrimp of data.shrimps) {
+        const shuffled = [...data.shrimps];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        for (const shrimp of shuffled) {
             const delay = rand() * 1.5;
             const flip: -1 | 1 = rand() < 0.5 ? -1 : 1;
 
@@ -216,7 +222,7 @@
     <section>
         <h1>บ่อกุ้งของชมรมเต่าบัณฑิต</h1>
         <p>
-            สามารถสร้างกุ้งของคุณได้ที่
+            สามารถปรับแต่งกุ้งของคุณได้ที่
             <a
                 href="https://discord.gg/taopundit"
                 target="_blank"
@@ -225,12 +231,23 @@
                 discord.gg/taopundit
             </a>
         </p>
+        <p>
+            สนับสนุนค่าดูแลรักษาบ่อกุ้ง
+            <a
+                href="https://taopundit.club/support"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                taopundit.club/support
+            </a>
+        </p>
     </section>
     <section class="stats-section" aria-label="สถิติประชากรกุ้ง">
-        <h2>ประชากรกุ้ง ({populationStats.total} ตัว)</h2>
+        <h2>ประชากรกุ้งทั้งหมด {populationStats.total} ตัว</h2>
         <div class="stats-row">
-            <span>แกะเปลือก <strong>{populationStats.bare}</strong> ({populationStats.barePct.toFixed(1)}%)</span>
-            <span>ทั้งเปลือก <strong>{populationStats.shell}</strong> ({populationStats.shellPct.toFixed(1)}%)</span>
+            <span>กุ้งแกะเปลือก <strong>{populationStats.bare}</strong> ตัว ({populationStats.barePct.toFixed(1)}%)</span>
+            :
+            <span>กุ้งทั้งเปลือก <strong>{populationStats.shell}</strong> ตัว ({populationStats.shellPct.toFixed(1)}%)</span>
         </div>
         <div class="stats-bar" aria-hidden="true">
             <div class="bar-bare" style:width={`${populationStats.barePct}%`}></div>
