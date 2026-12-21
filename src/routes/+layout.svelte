@@ -15,14 +15,12 @@
 	<meta property="og:url" content="https://shrimp.taolab.app" />
 	<meta property="og:title" content="บ่อกุ้งของชมรมเต่าบัณฑิต" />
 	<meta property="og:description" content="บ่อกุ้งที่ชมรมเต่าบัณฑิตเลี้ยงไว้" />
-	<meta property="og:image" content="https://shrimp.taolab.app/og-image.jpg" />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
+	<meta property="og:image" content="https://r2.taolab.app/misc/shrimp.png" />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="บ่อกุ้งของชมรมเต่าบัณฑิต" />
 	<meta name="twitter:description" content="บ่อกุ้งที่ชมรมเต่าบัณฑิตเลี้ยงไว้" />
-	<meta name="twitter:image" content="https://shrimp.taolab.app/og-image.jpg" />
+	<meta name="twitter:image" content="https://r2.taolab.app/misc/shrimp.png" />
 
 	<link rel="icon" type="image/png" href={favicon} />
 </svelte:head>
