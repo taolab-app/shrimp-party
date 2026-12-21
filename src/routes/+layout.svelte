@@ -7,19 +7,19 @@
 </script>
 
 <svelte:head>
-	<title>บ่อกุ้งของชมรมเต่าบัณฑิต</title>
-	<meta name="description" content="บ่อกุ้งที่ชมรมเต่าบัณฑิตเลี้ยงไว้" />
+	<title>บ่อกุ้งเต้นบ้านเต่า</title>
+	<meta name="description" content="บ่อกุ้งเต้นที่สมาชิกชมรมเต่าบัณฑิตเลี้ยงไว้" />
 	<meta name="theme-color" content="#0c4a6e" />
 
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://shrimp.taolab.app" />
-	<meta property="og:title" content="บ่อกุ้งของชมรมเต่าบัณฑิต" />
-	<meta property="og:description" content="บ่อกุ้งที่ชมรมเต่าบัณฑิตเลี้ยงไว้" />
+	<meta property="og:title" content="บ่อกุ้งเต้นบ้านเต่า" />
+	<meta property="og:description" content="บ่อกุ้งเต้นที่สมาชิกชมรมเต่าบัณฑิตเลี้ยงไว้" />
 	<meta property="og:image" content="https://r2.taolab.app/misc/shrimp.png" />
 
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="บ่อกุ้งของชมรมเต่าบัณฑิต" />
-	<meta name="twitter:description" content="บ่อกุ้งที่ชมรมเต่าบัณฑิตเลี้ยงไว้" />
+	<meta name="twitter:title" content="บ่อกุ้งเต้นบ้านเต่า" />
+	<meta name="twitter:description" content="บ่อกุ้งเต้นที่สมาชิกชมรมเต่าบัณฑิตเลี้ยงไว้" />
 	<meta name="twitter:image" content="https://r2.taolab.app/misc/shrimp.png" />
 
 	<link rel="icon" type="image/png" href={favicon} />

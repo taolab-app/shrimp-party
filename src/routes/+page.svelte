@@ -220,9 +220,9 @@
 
 <header class="page-header">
     <section>
-        <h1>บ่อกุ้งของชมรมเต่าบัณฑิต</h1>
+        <h1>บ่อกุ้งเต้นบ้านเต่า</h1>
         <p>
-            สามารถปรับแต่งกุ้งของคุณได้ที่
+            สามารถปรับแต่งกุ้งเต้นของคุณได้ที่
             <a
                 href="https://discord.gg/taopundit"
                 target="_blank"
@@ -232,7 +232,7 @@
             </a>
         </p>
         <p>
-            สนับสนุนค่าดูแลรักษาบ่อกุ้ง
+            สนับสนุนค่าดูแลรักษาบ่อกุ้งเต้น
             <a
                 href="https://taopundit.club/support"
                 target="_blank"
@@ -242,8 +242,8 @@
             </a>
         </p>
     </section>
-    <section class="stats-section" aria-label="สถิติประชากรกุ้ง">
-        <h2>ประชากรกุ้งทั้งหมด {populationStats.total} ตัว</h2>
+    <section class="stats-section" aria-label="สถิติประชากรกุ้งเต้น">
+        <h2>ประชากรกุ้งเต้นทั้งหมด {populationStats.total} ตัว</h2>
         <div class="stats-row">
             <span>กุ้งแกะเปลือก <strong>{populationStats.bare}</strong> ตัว ({populationStats.barePct.toFixed(1)}%)</span>
             :
@@ -256,12 +256,12 @@
     </section>
     <section class="search-section">
         <form class="search-form" onsubmit={handleSearchSubmit}>
-            <label for="shrimp-search">ค้นหากุ้งของคุณ</label>
+            <label for="shrimp-search">ค้นหากุ้งเต้นของคุณ</label>
             <div class="search-controls">
                 <input
                     type="text"
                     id="shrimp-search"
-                    placeholder="ชื่อกุ้ง หรือชื่อเจ้าของ"
+                    placeholder="ชื่อกุ้งเต้น หรือชื่อเจ้าของ"
                     bind:value={searchInput}
                     oninput={() => (searchQuery = searchInput.trim())}
                 />
