@@ -136,7 +136,7 @@
     }
 
     const SHRIMP_SIZE = 200;
-    const MIN_DISTANCE = 170;
+    const MIN_DISTANCE = 220;
 
     let containerWidth = $state(1200);
 
@@ -315,6 +315,10 @@
             onpointerleave={() => {
                 if (hoveredShrimp?.id === shrimp.id) hoveredShrimp = null;
             }}
+            onfocus={() => (hoveredShrimp = shrimp)}
+            onblur={() => {
+                if (hoveredShrimp?.id === shrimp.id) hoveredShrimp = null;
+            }}
             onclick={() => togglePin(shrimp)}
             onkeydown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -360,6 +364,17 @@
                 {/if}
             </div>
         </div>
+        <span
+            class="shrimp-label"
+            class:visible={hoveredShrimp?.id === shrimp.id ||
+                pinnedShrimp?.id === shrimp.id ||
+                isMatched}
+            style:left={`${shrimp.x + SHRIMP_SIZE / 2}px`}
+            style:top={`${shrimp.y - 8}px`}
+            aria-hidden="true"
+        >
+            {shrimp.name ?? 'กุ้งไร้นาม'}
+        </span>
     {/each}
 </div>
 
@@ -489,7 +504,7 @@
         position: relative;
         z-index: 1;
         width: 100%;
-        margin-top: 60px;
+        margin-top: 90px;
         overflow-x: clip;
     }
 
@@ -532,6 +547,28 @@
     .shrimp-wraper.matched .shrimp-inner {
         filter: drop-shadow(0 0 3px color-mix(in srgb, var(--glow) 90%, white))
             drop-shadow(0 0 9px var(--glow)) drop-shadow(0 0 17px var(--glow));
+    }
+
+    .shrimp-label {
+        position: absolute;
+        z-index: 10000;
+        transform: translate(-50%, -100%);
+        color: #ffffff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+        text-shadow:
+            0 1px 4px rgba(0, 0, 0, 0.9),
+            0 0 8px rgba(0, 0, 0, 0.75);
+        pointer-events: none;
+        user-select: none;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+
+    .shrimp-label.visible {
+        opacity: 1;
     }
 
     .shrimp-inner {
