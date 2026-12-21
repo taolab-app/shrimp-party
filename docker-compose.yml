@@ -1,7 +1,10 @@
 services:
   shrimp-party:
     build: .
+    image: ghcr.io/taolab-app/shrimp-party:latest
     container_name: shrimp-party
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     restart: unless-stopped
     env_file: .env.production
     environment:
