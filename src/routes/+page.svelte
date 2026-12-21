@@ -39,6 +39,22 @@
         SHRIMP_COLOR_OPTIONS.map((c) => [c.id, c.filter]),
     ) as Record<ShrimpColorId, string>;
 
+    const PALE_BASE_SET = new Set<BaseShrimpId>(["base-04", "base-07"]);
+
+    function getShrimpColorFilter(
+        color: ShrimpColorId,
+        base: BaseShrimpId,
+    ): string | undefined {
+        if (color === "rgb") return undefined;
+        const baseFilter = colorFilterById[color];
+        if (!baseFilter || color === "original" || color === "grayscale") {
+            return baseFilter || undefined;
+        }
+        return PALE_BASE_SET.has(base)
+            ? `sepia(1) saturate(2.5) ${baseFilter}`
+            : baseFilter;
+    }
+
     const glowByColor = Object.fromEntries(
         SHRIMP_COLOR_OPTIONS.map((c) => [c.id, c.glow]),
     ) as Record<ShrimpColorId, string>;
@@ -287,7 +303,7 @@
     {#each layout.shrimps as shrimp (shrimp.id)}
         {@const wraperSpeed = wraperSpeedByLevel[shrimp.speed]}
         {@const innerSpeed = wraperSpeed / 2}
-        {@const colorFilter = colorFilterById[shrimp.color]}
+        {@const colorFilter = getShrimpColorFilter(shrimp.color, shrimp.base)}
         {@const displayName = shrimp.name || `กุ้งของ ${shrimp.owner}`}
         {@const isMatched = hasSearch && matchedIds.has(shrimp.id)}
         {@const isDimmed = hasSearch && !isMatched}
@@ -335,13 +351,13 @@
                 <img
                     class="shrimp-base"
                     class:rgb={shrimp.color === "rgb"}
-                    class:rgb-pale={shrimp.color === "rgb" && shrimp.base === "base-04"}
+                    class:rgb-pale={shrimp.color === "rgb" && PALE_BASE_SET.has(shrimp.base)}
                     src={shrimpSrcByBase[shrimp.base]}
                     alt={`${displayName} (${shrimp.owner})`}
                     width="200"
                     height="200"
                     draggable="false"
-                    style:filter={shrimp.color === "rgb" ? undefined : colorFilter || undefined}
+                    style:filter={colorFilter}
                 />
                 {#if shrimp.hat}
                     <img
