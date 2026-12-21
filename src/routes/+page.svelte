@@ -334,12 +334,14 @@
             >
                 <img
                     class="shrimp-base"
+                    class:rgb={shrimp.color === "rgb"}
+                    class:rgb-pale={shrimp.color === "rgb" && shrimp.base === "base-04"}
                     src={shrimpSrcByBase[shrimp.base]}
                     alt={`${displayName} (${shrimp.owner})`}
                     width="200"
                     height="200"
                     draggable="false"
-                    style:filter={colorFilter || undefined}
+                    style:filter={shrimp.color === "rgb" ? undefined : colorFilter || undefined}
                 />
                 {#if shrimp.hat}
                     <img
@@ -588,6 +590,32 @@
         user-select: none;
         -webkit-user-select: none;
         -webkit-user-drag: none;
+    }
+
+    .shrimp-base.rgb {
+        animation: rgb-cycle 2.5s linear infinite;
+    }
+
+    .shrimp-base.rgb.rgb-pale {
+        animation: rgb-cycle-pale 2.5s linear infinite;
+    }
+
+    @keyframes rgb-cycle {
+        from {
+            filter: hue-rotate(0deg) saturate(1.5);
+        }
+        to {
+            filter: hue-rotate(360deg) saturate(1.5);
+        }
+    }
+
+    @keyframes rgb-cycle-pale {
+        from {
+            filter: sepia(1) saturate(3) hue-rotate(0deg);
+        }
+        to {
+            filter: sepia(1) saturate(3) hue-rotate(360deg);
+        }
     }
 
     .decoration-layer {

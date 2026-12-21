@@ -53,7 +53,8 @@ export const SHRIMP_COLOR_OPTIONS = [
 	{ id: 'blue', label: 'น้ำเงิน', swatch: '#3b82f6', filter: 'hue-rotate(205deg) saturate(1.45)', glow: '#60a5fa' },
 	{ id: 'purple', label: 'ม่วง', swatch: '#a855f7', filter: 'hue-rotate(265deg) saturate(1.3)', glow: '#c084fc' },
 	{ id: 'pink', label: 'ชมพู', swatch: '#ec4899', filter: 'hue-rotate(310deg) saturate(1.35) brightness(1.05)', glow: '#f472b6' },
-	{ id: 'grayscale', label: 'ขาวดำ', swatch: '#6b7280', filter: 'grayscale(1)', glow: '#ffffff' }
+	{ id: 'grayscale', label: 'ขาวดำ', swatch: '#6b7280', filter: 'grayscale(1)', glow: '#ffffff' },
+	{ id: 'rgb', label: 'RGB', swatch: 'conic-gradient(#ef4444, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444)', filter: '', glow: '#38bdf8' }
 ] as const;
 
 export type ShrimpColorOption = (typeof SHRIMP_COLOR_OPTIONS)[number];
