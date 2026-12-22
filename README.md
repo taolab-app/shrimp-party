@@ -1,56 +1,37 @@
-# sv
+<p align="center">
+  <img src="https://r2.taolab.app/misc/shrimp-party.png" alt="บ่อกุ้งเต้น" width="600">
+</p>
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+<h1 align="center">บ่อกุ้งเต้นบ้านเต่า</h1>
 
-## Creating a project
+<p align="center">
+  บ่อรวมกุ้งของสมาชิกชมรมเต่าบัณฑิต แต่งตัวผ่านบอท Discord
+</p>
 
-If you're seeing this, you've probably already done this step. Congrats!
+<p align="center">
+  <a href="https://shrimp.taolab.app">เปิดดูบ่อกุ้ง</a> ·
+  <a href="https://taopundit.club/tao-lab">Tao Lab</a> ·
+  <a href="https://taopundit.club">ชมรมเต่าบัณฑิต</a>
+</p>
 
-```sh
-# create a new project
-npx sv create my-app
-```
+---
 
-To recreate this project with the same configuration:
+### มันคืออะไร
 
-```sh
-# recreate this project
-npx sv@1.10.0 create --template minimal --types ts --install npm shrimp-party
-```
+โปรเจกต์ของเล่นในแล็บที่ต่อยอดมาจากประเด็นถกเถียงเรื่องกินกุ้งทั้งเปลือกในเซิร์ฟเวอร์ดิสคอร์ด เลยจับมาทำเป็นบ่อกุ้งออนไลน์ให้คนในชมรมมีกุ้งประจำตัว สั่งใส่พร็อพอย่างหมวก แว่นตา หรือของแต่งกาวๆ ผ่านบอท Discord แล้วตัวกุ้งจะไปโผล่รวมอยู่กับกุ้งของคนอื่นที่ `shrimp.taolab.app`
 
-## Adding features
+ไม่มีระบบแต้ม และไม่ได้แก้ปัญหาอะไรให้โลก มีไว้แค่ดูเพลิน ๆ
 
-Add features to your project with `sv add`:
 
-```sh
-npx sv add
-```
+### สถานะตอนนี้
 
-For example, to add Tailwind CSS:
+กำลังอยู่ในการดูแล
 
-```sh
-npx sv add tailwindcss
-```
+* เปิดให้แต่งตัวเฉพาะสมาชิกในเซิร์ฟเวอร์ Discord ของชมรมเต่าบัณฑิต
+* ซอร์สโค้ดหลังบ้านเก็บเป็น Private repo ส่วนหน้านี้เก็บไว้โชว์การแสดงผลและบันทึกความคืบหน้า
 
-## Developing
+---
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+<p align="center">
+  <sub>โปรเจกต์จาก Tao Lab · ดูแลโดยทีมชมรมเต่าบัณฑิต</sub>
+</p>
