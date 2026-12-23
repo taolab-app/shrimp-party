@@ -155,6 +155,20 @@
     const MIN_DISTANCE = 220;
 
     let containerWidth = $state(1200);
+    let sortByProminence = $state(false);
+
+    // คำนวณความเด่นกุ้งว่าเราแต่งตัวให้น้องแค่ไหน
+    function getProminenceScore(shrimp: Shrimp): number {
+        let score = 0;
+        if (shrimp.name?.trim()) score += 3;
+        if (shrimp.hat !== null) score += 2;
+        if (shrimp.handheld !== null) score += 2;
+        if (shrimp.color === "rgb") score += 3;
+        else if (shrimp.color !== "original") score += 2;
+        if (shrimp.base !== "base-01" && shrimp.base !== "base-07") score += 1;
+        if (shrimp.speed !== 3) score += 1;
+        return score;
+    }
 
     const layout = $derived.by(() => {
         const rand = createRng(data.seed);
@@ -166,13 +180,17 @@
         let currentMaxY = 600;
         const minDistSq = MIN_DISTANCE * MIN_DISTANCE;
 
-        const shuffled = [...data.shrimps];
-        for (let i = shuffled.length - 1; i > 0; i--) {
+        const ordered = [...data.shrimps];
+        for (let i = ordered.length - 1; i > 0; i--) {
             const j = Math.floor(rand() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            [ordered[i], ordered[j]] = [ordered[j], ordered[i]];
         }
 
-        for (const shrimp of shuffled) {
+        if (sortByProminence) {
+            ordered.sort((a, b) => getProminenceScore(b) - getProminenceScore(a));
+        }
+
+        for (const shrimp of ordered) {
             const delay = rand() * 1.5;
             const flip: -1 | 1 = rand() < 0.5 ? -1 : 1;
 
@@ -180,29 +198,60 @@
             let y = 0;
             let found = false;
 
-            for (let attempt = 0; attempt < 120; attempt++) {
-                // ค่อย ๆ ขยายความสูงลงล่างเมื่อพื้นที่แน่นขึ้น
-                const searchHeight =
-                    currentMaxY + Math.floor(attempt / 25) * 260;
-                const candX = padX + rand() * (maxX - padX);
-                const candY = rand() * searchHeight;
+            if (sortByProminence) {
+                // วางจากบนลงล่าง เพื่อให้กุ้งที่เด่นสุดอยู่ด้านบนเสมอ
+                for (let band = 0; band < 120; band++) {
+                    const bandMinY = band * 60;
+                    const bandMaxY = bandMinY + 90;
+                    for (let attempt = 0; attempt < 24; attempt++) {
+                        const candX = padX + rand() * (maxX - padX);
+                        const candY = bandMinY + rand() * (bandMaxY - bandMinY);
 
-                let overlaps = false;
-                for (let j = placed.length - 1; j >= 0; j--) {
-                    const p = placed[j];
-                    const dx = candX - p.x;
-                    const dy = candY - p.y;
-                    if (dx * dx + dy * dy < minDistSq) {
-                        overlaps = true;
+                        let overlaps = false;
+                        for (let j = placed.length - 1; j >= 0; j--) {
+                            const p = placed[j];
+                            const dx = candX - p.x;
+                            const dy = candY - p.y;
+                            if (dx * dx + dy * dy < minDistSq) {
+                                overlaps = true;
+                                break;
+                            }
+                        }
+
+                        if (!overlaps) {
+                            x = candX;
+                            y = candY;
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found) break;
+                }
+            } else {
+                for (let attempt = 0; attempt < 120; attempt++) {
+                    // ค่อย ๆ ขยายความสูงลงล่างเมื่อพื้นที่แน่นขึ้น
+                    const searchHeight =
+                        currentMaxY + Math.floor(attempt / 25) * 260;
+                    const candX = padX + rand() * (maxX - padX);
+                    const candY = rand() * searchHeight;
+
+                    let overlaps = false;
+                    for (let j = placed.length - 1; j >= 0; j--) {
+                        const p = placed[j];
+                        const dx = candX - p.x;
+                        const dy = candY - p.y;
+                        if (dx * dx + dy * dy < minDistSq) {
+                            overlaps = true;
+                            break;
+                        }
+                    }
+
+                    if (!overlaps) {
+                        x = candX;
+                        y = candY;
+                        found = true;
                         break;
                     }
-                }
-
-                if (!overlaps) {
-                    x = candX;
-                    y = candY;
-                    found = true;
-                    break;
                 }
             }
 
@@ -283,6 +332,14 @@
                 />
                 <button type="submit">ค้นหา</button>
                 <button type="button" onclick={clearSearch}>ล้าง</button>
+                <button
+                    type="button"
+                    class:active={sortByProminence}
+                    aria-pressed={sortByProminence}
+                    onclick={() => (sortByProminence = !sortByProminence)}
+                >
+                    {sortByProminence ? "กำลังเรียงตามความเด่น" : "เรียงตามความเด่น"}
+                </button>
             </div>
             {#if hasSearch}
                 <span class="search-status">
@@ -511,6 +568,13 @@
 
     .search-controls button:hover {
         background: rgba(15, 23, 42, 0.95);
+    }
+
+    .search-controls button.active {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #ffffff;
+        font-weight: 600;
     }
 
     .search-status {
